@@ -10,8 +10,26 @@
   const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeLink = (href) => /^https:\/\//.test(href) ? escape(href) : '#';
   const external = (href, label) => `<a href="${safeLink(href)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-  const displayVenue = (p) => p.venue === 'Preprint' ? `${text('Preprint', '预印本')} · ${p.year}` : escape(p.venue);
-  const citation = (p) => `${p.authors} (${p.year}). ${p.title}. ${p.venue}. ${p.paper}`;
+  function displayVenue(p) {
+    if (p.accepted) return escape(p.venue) + text(' · Accepted', ' · 已录用');
+    if (p.underReviewAt) {
+      const journal = escape(p.underReviewAt);
+      return text(`Under review at ${journal}`, `${journal} 在投`) + ' · arXiv ' + escape(p.arxiv.version);
+    }
+    if (p.venue !== 'Preprint' && p.venue !== 'Withdrawn') return escape(p.venue);
+    const state = p.venue === 'Withdrawn' ? text('Withdrawn', '已撤回') : 'arXiv';
+    return `${state} · ${escape(p.arxiv.version)} · ${escape(p.arxiv.updated)}`;
+  }
+  function publicationLinks(p) {
+    const label = p.venue === 'Withdrawn' ? text('Record ↗', '撤回记录 ↗') : text('Paper ↗', '论文 ↗');
+    const links = [external(p.paper, label)];
+    if (p.arxiv && p.paper.startsWith('https://doi.org/')) {
+      links.push(external('https://arxiv.org/abs/' + p.arxiv.id, 'arXiv ↗'));
+    }
+    if (p.project) links.push(external(p.project, text('Project ↗', '项目主页 ↗')));
+    return links.join('');
+  }
+  const citation = (p) => `${p.authors} (${p.year}). ${p.title}. ${p.citationVenue || p.venue}. ${p.paper}`;
   const projectNames = {physomni: 'PhysOmni', tourphysics: 'TourPhysics', uniworld: 'UniWorld', 'cocode-world': 'CoCode-World'};
   function updateWorkControls() {
     const track = $('#selected-work');
@@ -37,11 +55,11 @@
     const track = $('#selected-work');
     const scrollLeft = track.scrollLeft;
     track.innerHTML = papers.filter(p => p.selected).map((p, i) => `<article class="work-card">
-      <a class="work-image" href="${safeLink(p.project || p.paper)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(projectNames[p.id])}: ${text('View project', '查看研究')}"><img src="assets/${p.id}.jpg" alt="${escape(projectNames[p.id])} ${text('research overview', '研究概览')}" loading="lazy" width="680" height="380"><span class="image-arrow" aria-hidden="true">↗</span></a>
+      <a class="work-image${p.architecture ? ' architecture' : ''}" href="${p.architecture ? 'assets/' + encodeURIComponent(p.architecture) : safeLink(p.project || p.paper)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(projectNames[p.id])}: ${p.architecture ? text('Open full-size architecture diagram', '查看高清架构图') : text('View project', '查看研究')}"><img src="assets/${encodeURIComponent(p.architecture || p.id + '.jpg')}" alt="${escape(projectNames[p.id])} ${p.architecture ? text('architecture, Figure 2', '架构图，图 2') : text('research overview', '研究概览')}" loading="lazy" width="680" height="380"><span class="image-arrow" aria-hidden="true">↗</span></a>
       <div class="work-meta"><span>${displayVenue(p)}</span><span>0${i + 1}</span></div>
       <h3>${external(p.project || p.paper, projectNames[p.id])}</h3>
       <p>${escape(language === 'zh' ? p.summaryZh : p.summaryEn)}</p>
-      <div class="work-links">${external(p.paper, text('Paper ↗', '论文 ↗'))}${p.project ? external(p.project, text('Project ↗', '项目主页 ↗')) : ''}</div></article>`).join('');
+      <div class="work-links">${publicationLinks(p)}</div></article>`).join('');
     track.scrollLeft = scrollLeft;
     track.querySelectorAll('img').forEach(img => img.addEventListener('error', () => {
       const fallback = document.createElement('span'); fallback.className = 'visual-fallback'; fallback.textContent = img.alt.replace(/ research overview| 研究概览/, ''); img.replaceWith(fallback);
@@ -57,10 +75,11 @@
     const visiblePapers = papersExpanded ? papers : papers.slice(0, initialPaperCount);
     $('#publication-list').innerHTML = visiblePapers.map(p => {
       const year = p.year !== lastYear ? p.year : ''; lastYear = p.year;
-      const authors = escape(p.authors).replace(/Zhang, X\.|Xin Zhang/g, '<strong>$&</strong>');
+      const authors = p.authors.split(', ').map(name => name === 'Xin Zhang'
+        ? '<strong>Xin Zhang</strong>' : `<span>${escape(name)}</span>`).join(', ');
       return `<article class="publication" id="paper-${p.id}"><div class="publication-year">${year}</div><div>
         <h3>${p.selected ? '<span class="selected-mark" aria-label="Selected work"></span>' : ''}${external(p.paper, escape(p.title))}</h3>
-        <p class="authors">${authors}</p><div class="publication-bottom"><span class="venue">${displayVenue(p)}</span>${external(p.paper, text(p.paper.includes('scholar.google') ? 'Scholar ↗' : 'Paper ↗', p.paper.includes('scholar.google') ? '学术条目 ↗' : '论文 ↗'))}${p.project ? external(p.project, text('Project ↗', '项目主页 ↗')) : ''}<button class="cite-button" type="button" data-cite="${p.id}" aria-expanded="false" aria-controls="citation-${p.id}">${text('Cite +', '引用 +')}</button></div>
+        <p class="authors">${authors}</p><div class="publication-bottom"><span class="venue">${displayVenue(p)}</span>${publicationLinks(p)}<button class="cite-button" type="button" data-cite="${p.id}" aria-expanded="false" aria-controls="citation-${p.id}">${text('Cite +', '引用 +')}</button></div>
         <div class="citation-panel" id="citation-${p.id}" hidden><p>${escape(citation(p))}</p><button type="button" class="copy-citation" data-copy="${p.id}">${text('Copy citation', '复制引用')}</button></div>
       </div></article>`;
     }).join('');

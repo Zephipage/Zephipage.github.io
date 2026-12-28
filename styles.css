@@ -26,7 +26,11 @@
 #selected-work{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-template-rows:1fr;grid-auto-columns:calc((100% - 44px)/3);gap:22px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--line) transparent;scroll-padding-inline:1px;padding:0 1px 10px}
 #selected-work::-webkit-scrollbar{height:6px}
 #selected-work::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
-#selected-work .work-card{scroll-snap-align:start;min-width:0}
+#selected-work .work-card{scroll-snap-align:start;min-width:0;display:flex;flex-direction:column}
+#selected-work .work-card p{flex-grow:1}
+.work-image.architecture{background:#fff;cursor:zoom-in}
+.work-image.architecture:hover img{transform:none}
+.authors span,.authors strong{white-space:nowrap}
 #selected-work:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(max-width:800px){#selected-work{grid-auto-columns:calc((100% - 16px)/2);gap:16px}}
 @media(max-width:600px){.selected-work-heading{align-items:center}#selected-work{grid-auto-columns:85%;gap:16px;scroll-padding-inline:0}.work-actions{gap:10px}.work-scroll-controls{gap:4px}}
