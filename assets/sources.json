@@ -11,10 +11,10 @@
     "description": "Original research teaser, resized/re-encoded for web delivery; no content changes"
   },
   {
-    "filename": "uniworld.jpg",
-    "source": "https://zephipage.github.io/UniWorld",
-    "assetUrl": "https://zephipage.github.io/UniWorld/assets/figures/teaser.png",
-    "description": "Original research teaser, resized/re-encoded for web delivery; no content changes"
+    "filename": "uniworld-v5-architecture.png",
+    "source": "https://arxiv.org/abs/2610.32381v5",
+    "assetUrl": "https://arxiv.org/pdf/2610.32381v5#page=4",
+    "description": "UniWorld v5, Figure 2, page 4. Original rolling-window and synchronized rendering architecture, rendered from the PDF at 360 dpi."
   },
   {
     "filename": "cocode-world.jpg",
