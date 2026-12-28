@@ -54,7 +54,6 @@ window.PUBLICATIONS = [
       "version": "v5",
       "updated": "2026-12-22"
     },
-    "underReviewAt": "TMM",
     "architecture": "uniworld-v5-architecture.png"
   },
   {

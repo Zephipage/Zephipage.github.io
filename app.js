@@ -12,10 +12,6 @@
   const external = (href, label) => `<a href="${safeLink(href)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   function displayVenue(p) {
     if (p.accepted) return escape(p.venue) + text(' · Accepted', ' · 已录用');
-    if (p.underReviewAt) {
-      const journal = escape(p.underReviewAt);
-      return text(`Under review at ${journal}`, `${journal} 在投`) + ' · arXiv ' + escape(p.arxiv.version);
-    }
     if (p.venue !== 'Preprint' && p.venue !== 'Withdrawn') return escape(p.venue);
     const state = p.venue === 'Withdrawn' ? text('Withdrawn', '已撤回') : 'arXiv';
     return `${state} · ${escape(p.arxiv.version)} · ${escape(p.arxiv.updated)}`;
