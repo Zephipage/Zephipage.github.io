@@ -13,9 +13,7 @@ window.PUBLICATIONS = [
     "summaryZh": "无需额外训练，将单张图像转化为多物体场景，结合物理仿真与外观渲染，支持刚体及可变形物体的交互控制。",
     "citationVenue": "Proceedings of the 34th ACM International Conference on Multimedia, pp. 14896–14905",
     "arxiv": {
-      "id": "2605.20290",
-      "version": "v3",
-      "updated": "2026-11-02"
+      "id": "2605.20290"
     }
   },
   {
@@ -29,11 +27,9 @@ window.PUBLICATIONS = [
     "selected": true,
     "summaryEn": "A persistent world model for exploration and manipulation from a single image, with explicit simulation state, geometry-grounded appearance memory, and consistent revisits.",
     "summaryZh": "从单张图像构建可持续探索与操作的世界，分离仿真状态与外观记忆，借助几何对应提升跨视角重访的一致性。",
-    "citationVenue": "arXiv:2609.04911v2",
+    "citationVenue": "arXiv:2609.04911",
     "arxiv": {
-      "id": "2609.04911",
-      "version": "v2",
-      "updated": "2026-09-07"
+      "id": "2609.04911"
     }
   },
   {
@@ -48,11 +44,9 @@ window.PUBLICATIONS = [
     "project": "https://zephipage.github.io/UniWorld",
     "summaryEn": "UniWorld renders video from a stream of depth maps. New actions change future frames while preserving earlier ones. Synchronized windows and boundary guidance reduce visible jumps.",
     "summaryZh": "从连续输入的深度图生成视频。控制动作改变后，保留已生成的画面，通过跨窗口同步和边界引导减少新旧片段间的跳变。",
-    "citationVenue": "arXiv:2610.32381v5",
+    "citationVenue": "arXiv:2610.32381",
     "arxiv": {
-      "id": "2610.32381",
-      "version": "v5",
-      "updated": "2026-12-22"
+      "id": "2610.32381"
     },
     "architecture": "uniworld-v5-architecture.png"
   },
@@ -68,11 +62,9 @@ window.PUBLICATIONS = [
     "project": "https://iapple233.github.io/CCW/",
     "summaryEn": "A shared 3D scene controls layout, motion and occlusion. Jointly generating both players’ views helps keep characters consistent across perspectives.",
     "summaryZh": "用共享的三维场景控制布局、运动和遮挡，联合生成两名玩家的视角，保持角色外观一致。",
-    "citationVenue": "arXiv:2611.15602v1",
+    "citationVenue": "arXiv:2611.15602",
     "arxiv": {
-      "id": "2611.15602",
-      "version": "v1",
-      "updated": "2026-11-11"
+      "id": "2611.15602"
     }
   },
   {
@@ -84,11 +76,9 @@ window.PUBLICATIONS = [
     "paper": "https://arxiv.org/abs/2610.34092",
     "category": "video",
     "selected": false,
-    "citationVenue": "arXiv:2610.34092v1",
+    "citationVenue": "arXiv:2610.34092",
     "arxiv": {
-      "id": "2610.34092",
-      "version": "v1",
-      "updated": "2026-10-25"
+      "id": "2610.34092"
     }
   },
   {
@@ -103,9 +93,7 @@ window.PUBLICATIONS = [
     "citationVenue": "Proceedings of the SIGGRAPH Asia 2026 Conference Papers, pp. 1–12",
     "project": "https://scdzx.github.io/Uncertainty-DMD/",
     "arxiv": {
-      "id": "2609.11265",
-      "version": "v1",
-      "updated": "2026-09-10"
+      "id": "2609.11265"
     }
   },
   {
@@ -117,14 +105,10 @@ window.PUBLICATIONS = [
     "paper": "https://arxiv.org/abs/2608.09885",
     "category": "multimodal",
     "selected": false,
-    "citationVenue": "AAAI 2027 (accepted). arXiv:2608.09885v1",
     "arxiv": {
-      "id": "2608.09885",
-      "version": "v1",
-      "updated": "2026-08-10"
+      "id": "2608.09885"
     },
-    "project": "https://github.com/RainbowQTT/SHE",
-    "accepted": true
+    "project": "https://github.com/RainbowQTT/SHE"
   },
   {
     "id": "teleworld",
@@ -135,11 +119,9 @@ window.PUBLICATIONS = [
     "paper": "https://arxiv.org/abs/2601.00051",
     "category": "world-models",
     "selected": false,
-    "citationVenue": "arXiv:2601.00051v3",
+    "citationVenue": "arXiv:2601.00051",
     "arxiv": {
-      "id": "2601.00051",
-      "version": "v3",
-      "updated": "2026-12-24"
+      "id": "2601.00051"
     }
   },
   {
@@ -173,11 +155,9 @@ window.PUBLICATIONS = [
     "paper": "https://arxiv.org/abs/2506.16819",
     "category": "multimodal",
     "selected": false,
-    "citationVenue": "arXiv:2506.16819v2 (withdrawn)",
+    "citationVenue": "arXiv:2506.16819 (withdrawn)",
     "arxiv": {
-      "id": "2506.16819",
-      "version": "v2",
-      "updated": "2026-01-05"
+      "id": "2506.16819"
     }
   }
 ];

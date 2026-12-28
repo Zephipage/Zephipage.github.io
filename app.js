@@ -11,10 +11,9 @@
   const safeLink = (href) => /^https:\/\//.test(href) ? escape(href) : '#';
   const external = (href, label) => `<a href="${safeLink(href)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   function displayVenue(p) {
-    if (p.accepted) return escape(p.venue) + text(' · Accepted', ' · 已录用');
-    if (p.venue !== 'Preprint' && p.venue !== 'Withdrawn') return escape(p.venue);
-    const state = p.venue === 'Withdrawn' ? text('Withdrawn', '已撤回') : 'arXiv';
-    return `${state} · ${escape(p.arxiv.version)} · ${escape(p.arxiv.updated)}`;
+    if (p.venue === 'Preprint') return 'arXiv';
+    if (p.venue === 'Withdrawn') return text('Withdrawn', '已撤回');
+    return escape(p.venue);
   }
   function publicationLinks(p) {
     const label = p.venue === 'Withdrawn' ? text('Record ↗', '撤回记录 ↗') : text('Paper ↗', '论文 ↗');
